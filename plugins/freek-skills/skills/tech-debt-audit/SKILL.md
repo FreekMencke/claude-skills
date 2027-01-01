@@ -26,8 +26,7 @@ addresses an AI is a finding.
 The audit folder is `tech-debt/<YYYY-MM-DD>/` in the repo root, untracked. Look for a baseline in every checkout
 `git worktree list` prints, not only this one: an audit run in a worktree leaves its folder there.
 
-- A folder in this checkout whose `progress.md` isn't marked complete: resume it. Read `progress.md` and continue from
-  its next step.
+- A folder in this checkout whose `progress.md` isn't marked complete: resume it. Read `progress.md` and continue from its next step.
 - The latest complete folder is the baseline. Start a new folder; the roadmap marks each finding new, still open or
   resolved against it.
 - After a compaction, re-read `progress.md` before the next step.
@@ -81,8 +80,7 @@ command is still the proof.
 
 - Packages: `npm outdated` (it exits 1 when anything is outdated, which isn't a failure), `npm view <pkg> dist-tags`,
   and `npm view <pkg> 'time[<version>]'` for one date (not `time --json`: thousands of lines).
-- Runtimes: Node's schedule, `curl -s https://raw.githubusercontent.com/nodejs/Release/main/schedule.json | jq
-  '.v<major>'`.
+- Runtimes: Node's schedule, `curl -s https://raw.githubusercontent.com/nodejs/Release/main/schedule.json | jq '.v<major>'`.
   A line in Maintenance LTS still gets security fixes: it's a finding only past or near its end of life.
 - Vulnerabilities: `npm audit --omit=dev` and `npm audit`, reported separately. They list published advisories only,
   without checking whether the code reaches them. Rank a dev-only advisory (a build or test tool) a level below the
@@ -163,8 +161,7 @@ After each phase, including the roadmap:
 ### CODE-03 <one-sentence finding>
 - **Where:** `path:line`
 - **Proof:** `<command>` → `<the relevant output>`, or a short quote of the code
-- **Impact:** <high|medium|low> · **Effort:** <S|M|L> (<one line why>) · **Confidence:** <confirmed|likely: what to
-  verify>
+- **Impact:** <high|medium|low> · **Effort:** <S|M|L> (<one line why>) · **Confidence:** <confirmed|likely: what to verify>
 - **Fix:** <a specific, scoped change>
 ```
 

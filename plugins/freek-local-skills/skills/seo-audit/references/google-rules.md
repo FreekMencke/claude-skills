@@ -48,8 +48,7 @@ a page near 2,000,000 B is a finding, as content past the cutoff isn't indexed.
 
 ## Status codes
 
-[How HTTP status codes affect Google's
-crawlers](https://developers.google.com/crawling/docs/troubleshooting/http-status-codes):
+[How HTTP status codes affect Google's crawlers](https://developers.google.com/crawling/docs/troubleshooting/http-status-codes):
 
 - 2xx: "If the content suggests an error for Google Search, an empty page or an error message, Search Console will
   show a soft 404 error." A not-found state served with 200 is a soft 404.
@@ -144,8 +143,7 @@ A page template reachable only through the sitemap (no `<a href>` to it in any s
 - [General guidelines](https://developers.google.com/search/docs/appearance/structured-data/sd-policies): "Google does
   not guarantee that your structured data will show up in search results, even if your page is marked up correctly
   according to the Rich Results Test." Markup must represent the page's visible main content.
-- Which types still earn a rich result: [Search
-  gallery](https://developers.google.com/search/docs/appearance/structured-data/search-gallery).
+- Which types still earn a rich result: [Search gallery](https://developers.google.com/search/docs/appearance/structured-data/search-gallery).
   Read it before recommending a type; the list shrinks (below).
 - No API validates markup: the Rich Results Test is a manual step for the user.
 

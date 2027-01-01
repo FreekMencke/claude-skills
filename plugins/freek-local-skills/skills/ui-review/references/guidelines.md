@@ -2,8 +2,7 @@
 
 An edited copy of the rules in Vercel's Web Interface Guidelines `command.md`:
 
-- Source:
-  <https://github.com/vercel-labs/web-interface-guidelines/blob/434b7f91364665f2f733b310ec54809bf8f37937/command.md>
+- Source: <https://github.com/vercel-labs/web-interface-guidelines/blob/434b7f91364665f2f733b310ec54809bf8f37937/command.md>
 - Commit `434b7f91364665f2f733b310ec54809bf8f37937`, read 2026-10-23. `command.md` last changed in `4ecfb9fb8d1d`
   (2026-10-05). MIT, notice at the end.
 - Edited for this setup; the edits are listed under "Changes from upstream". To
@@ -226,8 +225,7 @@ related, and can rank higher.
   focus must not fall to `<body>`; the "States of a data view" section; reflow at
   320 px (WCAG 1.4.10).
 - **Added** (2026-10-28): the "Spacing and alignment" section; no layout from `BreakpointObserver`, phone page margins
-  and
-  container queries for components in Layout and theming; the "Charts" section.
+  and container queries for components in Layout and theming; the "Charts" section.
 - **Regrouped**: "Hover & Interactive States" into Touch and interaction; "Safe Areas", "Dark Mode" and "Locale" into
   Layout and theming; the anti-patterns list merged into the rules it repeats; upstream's review prompt and
   `file:line` output format dropped (the skill's report replaces them).

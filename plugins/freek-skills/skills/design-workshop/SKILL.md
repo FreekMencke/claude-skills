@@ -7,8 +7,8 @@ description: "Works out the look of a new page, site or redesign with the person
 
 Asked for a whole page, Claude converges on one look per subject, and a banned list or a set of proposed directions
 only moves it to another one. A person picking from small visual options, one choice at a time, gets past that. This
-skill runs those choices with the person and
-ends with a design brief. It builds nothing: the five pages it makes at the end are throwaway prototypes for choosing.
+skill runs those choices with the person and ends with a design brief. It builds nothing: the five pages it makes at
+the end are throwaway prototypes for choosing.
 
 Not this skill:
 
@@ -216,8 +216,8 @@ Then append the look to the log of past looks.
   `references/tokens.css`, or `references/tailwind-theme.css` in a Tailwind 4 repo, with the picked values filled in
   and the colours, fonts, corners and shadows added; with no design skill either, propose where the rest goes. Then
   wait.
-- **Make it load.** A file in the repo is not enough: a later session builds from it only when it is loaded. Propose one
-  line, and write it after a go-ahead: an import in the repo's CLAUDE.md
+- **Make it load.** A file in the repo is not enough: a later session builds from it only when it is loaded.
+  Propose one line, and write it after a go-ahead: an import in the repo's CLAUDE.md
   (`@path/to/brief.md`), or, when the repo has a design skill, a line in it naming the token file and brief. An import
   loads in every session, so import the short brief, not a long design document.
 
