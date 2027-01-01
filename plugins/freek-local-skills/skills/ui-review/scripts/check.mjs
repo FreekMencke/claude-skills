@@ -408,7 +408,7 @@ try {
     }
     if (texts.empty !== undefined && texts.empty === texts.loaded)
       report.notRun.push(`${name}: the empty state shows the same text as the loaded one, so root may be too wide (a hero, another view or a fallback in it: set root to the element only this request feeds), the mock may not reach the view (data loaded during server rendering? set from and link), or the view draws its data on a canvas (compare the screenshots)`);
-    // An empty message shown while loading (UIPAT-001): lines only the empty state has, seen in the loading state
+    // An empty message shown while loading: lines only the empty state has, seen in the loading state
     if (results.empty && results.loaded && results.loading) {
       const loaded = lines(texts.loaded), loading = lines(texts.loading);
       results.loading.emptyMessageWhileLoading = [...lines(texts.empty)].filter((l) => !loaded.has(l) && loading.has(l));

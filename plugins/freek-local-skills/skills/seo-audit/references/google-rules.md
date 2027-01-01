@@ -181,8 +181,10 @@ AI text files, or markup to appear in these features." Don't recommend llms.txt 
   governs Gemini training and grounding only; it "does not impact a site's inclusion in Google Search". Other vendors
   also split training tokens (`GPTBot`, `Applebot-Extended`, `meta-externalagent`, `CCBot`) from search tokens
   (`OAI-SearchBot`, `PerplexityBot`): a robots.txt that blocks a search token to opt out of training is a finding.
-  Tokens per vendor: claude-kb [WEB-039 and
-  WEB-040](https://github.com/FreekMencke/claude-kb/blob/main/topics/kb-web-analytics-seo.md); they change often.
+  Tokens per vendor: [OpenAI](https://developers.openai.com/api/docs/bots),
+  [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers),
+  [Apple](https://support.apple.com/en-us/119829) and
+  [Meta](https://developers.facebook.com/documentation/sharing/webmasters/web-crawlers); they change often.
 
 ## Advice Google retired
 

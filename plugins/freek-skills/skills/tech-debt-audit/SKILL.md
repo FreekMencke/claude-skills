@@ -75,7 +75,7 @@ Record the answers in `progress.md`.
 
 The model's training data predates recent majors and end-of-life dates, so every version, release date and end-of-life
 date in a finding comes from a command run in this session, named in its Proof. One from memory goes under Not
-verified. Where the session has the claude-kb MCP server, it gives the current release lines and their caveats; the
+verified. Where the session has Context7, it gives the current release lines and their caveats; the
 command is still the proof.
 
 - Packages: `npm outdated` (it exits 1 when anything is outdated, which isn't a failure), `npm view <pkg> dist-tags`,

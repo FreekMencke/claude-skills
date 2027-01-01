@@ -153,21 +153,18 @@ Before writing a helper, use what's installed, and hand-write only what it can't
 
 ## Charts
 
-IDs in parentheses here, under Async data and failures and under Layout and spacing are claude-kb entries, which hold
-the evidence.
-
 - Pick in this order, going on only when a step can't do the chart: no library (a stat tile with `Intl`, a `<meter>`,
   CSS-width bars in a table); a table or hand-written SVG in the template; `d3-scale`/`d3-shape` for scales, ticks and
   curves, with Angular still rendering the SVG (no `d3-selection`); then a library, with its reason in a comment. No
-  ngx-charts: it relies on `@angular/animations`, leaves the chart unnamed and adds a Tab stop per bar (VIZ-012).
+  ngx-charts: it relies on `@angular/animations`, leaves the chart unnamed and adds a Tab stop per bar.
 - Every chart states its takeaway in visible text (a title that gives the finding, not "Players online"), and has a
-  `<table>` with a `<caption>` of its data, beside it or in a `<details>` (VIZ-005, VIZ-014).
+  `<table>` with a `<caption>` of its data, beside it or in a `<details>`.
 - One `role="img"` with an `aria-label`, on the `<svg>`, the `<canvas>` or its wrapper, when nothing inside is
-  focusable. A chart with focusable points is a labelled `<figure>` or `role="group"` instead (VIZ-014).
+  focusable. A chart with focusable points is a labelled `<figure>` or `role="group"` instead.
 - No chart library reads `prefers-reduced-motion`: pass it in (`animation: false` under reduce), read in the browser
-  and kept in a signal so a change updates the chart (VIZ-027).
+  and kept in a signal so a change updates the chart.
 - A library chart below the fold goes in `@defer (on viewport)` with a placeholder that carries the takeaway: some
-  libraries throw during SSR, and it keeps them out of the initial bundle (VIZ-010).
+  libraries throw during SSR, and it keeps them out of the initial bundle.
 
 ## Async data and failures
 
@@ -175,11 +172,11 @@ the evidence.
   `reload()` to repeat it. If you subscribe instead, reset the loading state in `finalize`.
 - Every failable load shows its failure, with a retry (`reload()`). Never `catchError(() => of(empty))`, or an `error`
   callback that only empties the data. The retry's busy label ("Checking…") comes from `status() === 'reloading'` or a
-  signal set on click, never `isLoading()`, which is true on the first load too (NG-019).
+  signal set on click, never `isLoading()`, which is true on the first load too.
 - `@switch` on the resource's `status()`, so each state gets its branch: empty is distinct from loading (never "No
   results" before the data arrives), and `'reloading'` keeps the previous value on screen when `hasValue()`, instead of
   a skeleton. A reload after an error has no value, so it gets the loading state; `error()` stays set until it settles,
-  so never test `error()` before `status()` (NG-019). `hasValue()` guards `value()`, which throws on error.
+  so never test `error()` before `status()`. `hasValue()` guards `value()`, which throws on error.
 - `encodeURIComponent` each path segment; query values go in `params`.
 
 ## Routes and page meta
@@ -251,20 +248,18 @@ the evidence.
 ## Layout and spacing
 
 - Layout is CSS, never an `@if` on `BreakpointObserver` or `isPlatformBrowser`: nothing matches on the server, so every
-  visitor gets the no-match HTML and phones shift after hydration (LAYOUT-015). `BreakpointObserver` stays fine for
+  visitor gets the no-match HTML and phones shift after hydration. `BreakpointObserver` stays fine for
   behaviour after render, such as closing a menu or reduced motion in a chart.
 - Per region, in this order: intrinsic CSS (`repeat(auto-fit, minmax(min(100%, 16rem), 1fr))`, a wrapping flex row);
-  container queries for components; viewport breakpoints (`md`, `lg`) for page structure only (LAYOUT-003, LAYOUT-009,
-  LAYOUT-011, LAYOUT-012).
+  container queries for components; viewport breakpoints (`md`, `lg`) for page structure only.
 - Spacing steps come from the scale only. Less space inside a group than between groups, at least two steps apart: 16
-  against 20 doesn't read as a new group (SPACE-005, SPACE-021).
-- Start from the role: icon to label 4–8 px, inside a group 8–16, between groups 24–32, between sections 48–80
-  (SPACE-021).
+  against 20 doesn't read as a new group.
+- Start from the role: icon to label 4–8 px, inside a group 8–16, between groups 24–32, between sections 48–80.
 - Group with space before borders, dividers or cards: widen the gap between groups first, and add a boundary only if the
-  grouping still isn't clear, as with variable-height cards in a grid or a dense table (SPACE-006).
+  grouping still isn't clear, as with variable-height cards in a grid or a dense table.
 - Align an icon with its label with `items-center` and a `gap`, never per-breakpoint margin nudges (`mt-0.75
   sm:mt-2.25`). If a font still sits a pixel off, trim the label element (not the flex container) with `text-box:
-  trim-both cap alphabetic`, as an enhancement only: it isn't Baseline (SPACE-012, SPACE-013, SPACE-014).
+  trim-both cap alphabetic`, as an enhancement only: it isn't Baseline.
 
 ## Tailwind
 
