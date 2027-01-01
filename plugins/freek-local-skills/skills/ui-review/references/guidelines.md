@@ -2,10 +2,11 @@
 
 An edited copy of the rules in Vercel's Web Interface Guidelines `command.md`:
 
-- Source: <https://github.com/vercel-labs/web-interface-guidelines/blob/434b7f91364665f2f733b310ec54809bf8f37937/command.md>
+- Source:
+  <https://github.com/vercel-labs/web-interface-guidelines/blob/434b7f91364665f2f733b310ec54809bf8f37937/command.md>
 - Commit `434b7f91364665f2f733b310ec54809bf8f37937`, read 2026-10-23. `command.md` last changed in `4ecfb9fb8d1d`
   (2026-10-05). MIT, notice at the end.
-- Edited as claude-kb UIREV-002, UIREV-003 and UIREV-005 say; the edits are listed under "Changes from upstream". To
+- Edited for this setup; the edits are listed under "Changes from upstream". To
   update: diff upstream's `command.md` against this commit
   (`gh api "repos/vercel-labs/web-interface-guidelines/commits?path=command.md"`), adopt changes on purpose, and move
   the commit above.
@@ -178,7 +179,7 @@ related, and can rank higher.
 - No unwanted scrollbars: fix the overflow rather than hiding it. **script** (`pages[].overflow`) and **judge**
 - Layout from CSS (flex, grid, media and container queries), not JS measurement, and not picked in a component by
   `BreakpointObserver` or `isPlatformBrowser`: under SSR the server renders the no-match branch and phones shift after
-  hydration (claude-kb LAYOUT-015). `BreakpointObserver` for behaviour after render, such as closing a menu, is fine.
+  hydration. `BreakpointObserver` for behaviour after render, such as closing a menu, is fine.
   **source**
 - Page margins of 15–16 px on phones: no text closer than 15 px to either edge at 390 and 320. **script**
   (`pages[].gutter`: `left` or `right` under 15 at those widths is a finding; a large `right` only means no text
@@ -208,25 +209,25 @@ related, and can rank higher.
 
 ## Changes from upstream
 
-- **Dropped, React or Next.js only** (UIREV-002): "Inputs with `value` need `onChange`", "`suppressHydrationWarning`
+- **Dropped, React or Next.js only**: "Inputs with `value` need `onChange`", "`suppressHydrationWarning`
   only where truly needed", "Prefer uncontrolled inputs", nuqs (now: query parameters), `<Link>` (now: `<a href>`),
   `htmlFor`, `spellCheck`, `autoFocus` and `virtua` (now: the HTML and generic names).
-- **Dropped, Vercel's copy taste** (UIREV-002: upstream's README marks these "aren't universal guidelines", but
+- **Dropped, Vercel's copy taste** (upstream's README marks these "aren't universal guidelines", but
   `command.md` doesn't): Title Case, numerals for counts, second person, `&` over "and". Typography rules kept with
   "the repo's style guide wins".
-- **Fixed, misfiring** (UIREV-003): keyboard handlers on every interactive element (now custom widgets only: native
+- **Fixed, misfiring**: keyboard handlers on every interactive element (now custom widgets only: native
   buttons handle Enter and Space).
 - **Fixed, contradicting WCAG or this setup**: `autocomplete="off"` on non-auth fields (now: tokens on fields about
-  the user, WCAG 1.3.5); "spinner during request" (now `aria-disabled` and a busy label, UIPAT-009);
-  "`aria-live="polite"` on async updates" (now one persistent status region, UIPAT-015).
-- **Added**: contrast on WCAG 2 ratios, not APCA (UIREV-003, claude-kb DESIGN-017; upstream's README and `AGENTS.md`
-  prefer APCA); 24×24 targets as the AA floor, 44px as a goal; 16px inputs instead of `maximum-scale` (UIREV-003);
-  focus must not fall to `<body>`; the "States of a data view" section (UIPAT-001, UIPAT-005, UIPAT-013); reflow at
+  the user, WCAG 1.3.5); "spinner during request" (now `aria-disabled` and a busy label);
+  "`aria-live="polite"` on async updates" (now one persistent status region).
+- **Added**: contrast on WCAG 2 ratios, not APCA (WCAG 3 has not picked a contrast algorithm:
+  <https://www.w3.org/TR/wcag-3.0/>; upstream's README and `AGENTS.md`
+  prefer APCA); 24×24 targets as the AA floor, 44px as a goal; 16px inputs instead of `maximum-scale`;
+  focus must not fall to `<body>`; the "States of a data view" section; reflow at
   320 px (WCAG 1.4.10).
-- **Added** (claude-kb, 2026-10-28): the "Spacing and alignment" section (SPACE-002, SPACE-005, SPACE-006,
-  SPACE-012, SPACE-021); no layout from `BreakpointObserver` (LAYOUT-015), phone page margins (LAYOUT-003) and
-  container queries for components (LAYOUT-009) in Layout and theming; the "Charts" section (VIZ-005, VIZ-014,
-  VIZ-027).
+- **Added** (2026-10-28): the "Spacing and alignment" section; no layout from `BreakpointObserver`, phone page margins
+  and
+  container queries for components in Layout and theming; the "Charts" section.
 - **Regrouped**: "Hover & Interactive States" into Touch and interaction; "Safe Areas", "Dark Mode" and "Locale" into
   Layout and theming; the anti-patterns list merged into the rules it repeats; upstream's review prompt and
   `file:line` output format dropped (the skill's report replaces them).
